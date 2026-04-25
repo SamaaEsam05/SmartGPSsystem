@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <script src="https://kit.fontawesome.com/9d9e31a529.js" crossorigin="anonymous"></script> -->
+    <title>Smart Watch System</title>
+    <link rel="stylesheet" href="Css/Login.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous" />
+</head>
+<style>
+
+</style>
+<body>
+
+    <div class="container">
+        <div class="forms-container">
+            <div class="signin-signup">
+                   <form class="sign-in-form" method="post" action="Login.php">
+                       <h2 class="tittle">Parent Login</h2>
+                       <div class="input-field">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Username" required name="Stu_UserName">
+                       </div>
+                       <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Password" required name="Stu_Password">
+                       </div>
+                                  
+                       <input type="submit" value="Login" class="btn solid" name="Login">
+
+                     
+                       <div class="separator"></div>
+                       <h4 class="tittle">Don't have an Account?</h4>
+                       <button type="button" class="btn signup-btn">Sign Up</button>
+                   </form> 
+                   
+                   <!--////////////////////////////////////////////////////////////////////////////////-->
+                   <form class="sign-up-form" method="post" action="Log.php">
+                    <h2 class="tittle">Teacher Login</h2>
+                    <div class="input-field">
+                      <i class="fas fa-user"></i>
+                      <input type="text" placeholder="Username" required name="Admin_UserName">
+                     </div>
+                     <div class="input-field">
+                      <i class="fas fa-lock"></i>
+                      <input type="password" placeholder="Password" required name="Admin_Password">
+                     </div>
+                     <input type="submit" value="Login" class="btn solid" name="Alog">
+
+                     <div class="separator"></div>
+                       <h4 class="tittle">Don't have an Account?</h4>
+                       <button type="button" class="btn signup-btn">Sign Up</button>
+                   
+                </form> 
+            </div>
+            <div class="panels-container">
+                <div class="panel left-panel">
+                    <div class="content">
+                        <h3>Teacher!</h3>
+                        <p>Log In Now To Manage Students</p>
+                        <button class="btn transparent" id="sign-up-btn">Log in</button>
+                    </div>
+
+                    <img src="img/undraw_online_test_gba7.svg" class="image" alt="">
+                </div>
+                <div class="panel right-panel">
+                        <div class="content">
+                            <h3>Parent!</h3>
+                            <p>Log In Now To Manage Your Kid</p>
+                            <button class="btn transparent" id="Login-btn">Log in</button>
+                        </div>
+
+                        <img src="img/undraw_exams_g-4-ow.svg" class="image" alt="">
+                </div>
+        </div>
+    </div>
+    <script src="animation.js"></script>
+    <script src="home.js"></script>
+    <script>
+      function myFunction() {
+        // Get the value of the input field with id="numb"
+        let x = document.getElementById("numb").value;
+        // If x is Not a Number or less than one or greater than 10
+        let text;
+        if (isNaN(x) || x < 1 || x > 10) {
+          text = "Input not valid";
+        } else {
+          text = "Input OK";
+        }
+        document.getElementById("demo").innerHTML = text;
+      }
+      </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+.sidenav {
+    height: 100%;
+    width: 300px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #354259;
+    overflow-x: hidden;
+    padding-top: 20px;
+  }
+  
+  /* Style the sidenav links and the dropdown button */
+  .sidenav a{
+    float: left;
+    color: white;
+    text-align: center;
+    padding: 6px 8px 6px 16px;
+    text-decoration: none;
+    font-size: 20px; 
+    line-height: 25px;
+    border-radius: 4px;
+    margin-left: 30px;
+  }
+   .dropdown-btn {
+    padding: 6px 8px 6px 16px;
+    text-decoration: none;
+    font-size: 25px;
+    color: white;
+    display: block;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    outline: none;
+    background-color: #354259;
+    border: none;
+
+  }
+  
+  /* On mouse-over */
+  .sidenav a:hover, .dropdown-btn:hover {
+    color: rgb(215, 203, 203);
+    background-color: #354259;
+  }
+  
+  
+
+  
+  /* Dropdown container (hidden by default). Optional: add a lighter background color and some left padding to change the design of the dropdown content */
+  .dropdown-container {
+    display: none;
+    background-color: #354259;
+    padding-left: 12px;
+
+  }
+  
+  /* Optional: Style the caret down icon */
+  
+  
+  /* Some media queries for responsiveness */
+  @media screen and (max-height: 450px) {
+    .sidenav {padding-top: 15px;}
+    .sidenav a {font-size: 18px;}
+  }
+
+  
+  body { 
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  
+  .header {
+    overflow: hidden;
+    background-color: #ffffff;
+    padding: 0;
+    margin-left: 00px;
+    height: 50px;
+
+
+  }
+  
+  
+  .header a {
+    float: left;
+    color: #354259;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 18px; 
+    line-height: 25px;
+    border-radius: 4px;
+
+    
+  }
+  
+  .header a.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #354259;
+    margin-left: 120px;
+
+  }
+  
+  .header a:hover {
+    background-color: #ddd;
+    color: black;
+  }
+  
+  
+  
+  .header-right {
+    float: right;
+  }
+  
+  @media screen and (max-width: 500px) {
+    .header a {
+      float: none;
+      display: block;
+      text-align: left;
+    }
+    
+    .header-right {
+      float: none;
+    }
+  }
+
+
+
+
+  .header input[type=search] {
+    margin-left: 40px;
+    padding: 6px;
+    margin-top: 8px;
+    margin-right: 16px;
+    border: 3px   #354259 solid;
+    font-size: 17px;
+    height: 50px;
+    width: 360px;
+    border-radius: 20px;
+
+  }
+  
+  @media screen and (max-width: 600px) {
+     .header input[type=search] {
+      float: none;
+      display: block;
+      text-align: left;
+      width: 100%;
+      margin: 0;
+      padding: 14px;
+    }
+    
+    .header input[type=search] {
+      border: 1px solid #ccc;  
+    }
+}
+
+
+
+
+
+
+
+
+.dropdown {
+    float: left;
+    overflow: hidden;
+  }
+  
+  .dropdown .dropbtn {
+    font-size: 20px;  
+    border: none;
+    outline: none;
+    color: #354259;    
+    padding: 14px 16px;
+    background-color: inherit;
+    font-family: inherit;
+    margin: 0;
+    
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #354259;
+    min-width: 160px;
+    z-index: 1;
+  }
+  
+  .dropdown-content a {
+    float: none;
+    color: white;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+  }
+  .dropdown-content a:hover {
+    background-color: #ddd;
+    color: #354259;
+  }
+  
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+    
+  :root {
+    --hue: 223;
+    --bg: hsl(var(--hue), 90%, 90%);
+    --fg: hsl(var(--hue), 10%, 10%);
+    --primary: hsl(var(--hue), 90%, 55%);
+    --trans-dur: 0.3s;
+    font-size: calc(16px + (20 - 16) * (100vw - 320px) / (1280 - 320));
+}
+
+/* Header Styling */
+.header {
+    overflow: hidden;
+    background-color: #ffffff;
+    padding: 0;
+    margin-left: 0;
+    height: 50px;
+}
+
+.header a {
+    float: left;
+    color: #354259;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 25px;
+    border-radius: 4px;
+}
+
+.header a.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #354259;
+    margin-left: 120px;
+}
+
+.header a:hover {
+    background-color: #ddd;
+    color: black;
+}
+
+.header-right {
+    float: right;
+}
+
+@media screen and (max-width: 500px) {
+    .header a {
+        float: none;
+        display: block;
+        text-align: left;
+    }
+
+    .header-right {
+        float: none;
+    }
+}
+
+.header input[type=search] {
+    margin-left: 40px;
+    padding: 6px;
+    margin-top: 8px;
+    margin-right: 16px;
+    border: 3px #354259 solid;
+    font-size: 17px;
+    height: 50px;
+    width: 360px;
+    border-radius: 20px;
+}
+
+@media screen and (max-width: 600px) {
+    .header input[type=search] {
+        float: none;
+        display: block;
+        text-align: left;
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+    }
+
+    .header input[type=search] {
+        border: 1px solid #ccc;
+    }
+}
+
+/* Sidebar and Clock Styling */
+.clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgb(255, 255, 255);
+}
+
+.clock__block {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 1rem 2rem hsla(var(--hue), 90%, 50%, 0.3);
+    font-size: 3em;
+    line-height: 2;
+    margin: 0.75rem;
+    overflow: hidden;
+    text-align: center;
+    width: 6rem;
+    height: 6rem;
+    transition: background-color var(--trans-dur), box-shadow var(--trans-dur);
+}
+
+.clock__block--small {
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 2rem hsla(var(--hue), 90%, 50%, 0.3);
+    font-size: 1em;
+    line-height: 3;
+    width: 3rem;
+    height: 3rem;
+}
+
+.clock__colon {
+    display: inline;
+    font-size: 2em;
+    opacity: 0.5;
+    margin: 0 0.2em;
+}
+
+.clock__digit-group {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.clock__digits {
+    width: 100%;
+    height: 100%;
+}
+
+.clock__block--bounce {
+    animation: bounce 0.75s;
+}
+
+.clock__block--bounce .clock__digit-group {
+    animation: roll 0.75s ease-in-out forwards;
+    transform: translateY(-50%);
+}
+
+/* Dark theme */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: hsl(var(--hue), 10%, 10%);
+        --fg: hsl(var(--hue), 10%, 90%);
+    }
+
+    .clock__block {
+        background-color: rgb(44, 55, 105);
+        box-shadow: 0 1rem 2rem hsla(var(--hue), 90%, 60%, 0.4);
+    }
+
+    .clock__block--small {
+        box-shadow: 0 0.5rem 2rem hsla(var(--hue), 90%, 60%, 0.4);
+    }
+}
+
+/* Beyond mobile */
+@media (min-width: 768px) {
+    .clock {
+        flex-direction: row;
+    }
+}
+
+/* Animations */
+@keyframes bounce {
+    from,
+    to {
+        animation-timing-function: ease-in;
+        transform: translateY(0);
+    }
+
+    50% {
+        animation-timing-function: ease-out;
+        transform: translateY(15%);
+    }
+}
+
+@keyframes roll {
+    from {
+        transform: translateY(-50%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+  
+

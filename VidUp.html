@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="Css/Dashporad.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+    <title>Upload Video</title>
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <a href="teacher-dashboard.html"><img src="assets/logo.png" width="150px" alt="Be Safe"></a>
+        <input type="search" placeholder="Search..">
+        <div class="header-right">
+            <div class="dropdown">
+                <button class="dropbtn">
+                    <i class="fa fa-user" aria-hidden="true"></i> My Account
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="Setting.html"><i class="fa fa-cog" aria-hidden="true"></i> Setting</a>
+                    <a href="login.html"><i class="fa fa-sign-out" aria-hidden="true"></i> Log Out</a>
+                </div>
+            </div>
+            <a href="#contact"><i class="fa fa-info-circle" aria-hidden="true"></i> Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Sidebar and Main Content -->
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="educationTeacher.html"><i class="fas fa-book"></i> Education</a></li>
+                <li><a href="attendTeacher.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                <li><a href="chatTeacher.html"><i class="fas fa-comments"></i> Parent Chat</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Upload Video</h1>
+            <form id="upload-video-form">
+                <div class="form-group">
+                    <label for="video-file">Select Video:</label>
+                    <input type="file" id="video-file" name="video-file" accept="video/*" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="grade-select">Select Grade:</label>
+                    <select id="grade-select" name="grade" required>
+                        <option value="">Choose Grade</option>
+                        <option value="1">Grade 1</option>
+                        <option value="2">Grade 2</option>
+                        <option value="3">Grade 3</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject-select">Select Subject:</label>
+                    <select id="subject-select" name="subject" required>
+                        <option value="">Choose Subject</option>
+                        <option value="math">Math</option>
+                        <option value="science">Science</option>
+                        <option value="english">English</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="add-video-button">Add Video</button>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById("upload-video-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const videoFile = document.getElementById("video-file").files[0];
+            const grade = document.getElementById("grade-select").value;
+            const subject = document.getElementById("subject-select").value;
+
+            if (!videoFile || !grade || !subject) {
+                alert("Please fill in all fields and select a video file.");
+                return;
+            }
+
+            // Mock upload functionality
+            alert(`Video "${videoFile.name}" for Grade ${grade} - ${subject} has been uploaded successfully!`);
+            document.getElementById("add-video-button").addEventListener("click", () => {
+            const videoGallery = document.querySelector(".video-gallery");
+
+            // Create a new video item
+            const newVideoItem = document.createElement("div");
+            newVideoItem.classList.add("video-item");
+            newVideoItem.setAttribute("data-grade", "1"); // Default grade, can be updated dynamically
+            newVideoItem.setAttribute("data-subject", "math"); // Default subject, can be updated dynamically
+
+            // Add content to the new video item
+            newVideoItem.innerHTML = `
+                <h3>New Video</h3>
+                <p>This is a newly added video. Update its details accordingly.</p>
+                <a href="#" target="_blank">Watch Full Video</a>
+            `;
+
+            // Append the new video item to the gallery
+            videoGallery.appendChild(newVideoItem);
+
+            alert("New video has been added successfully!");
+        });
+
+            // Reset the form
+            document.getElementById("upload-video-form").reset();
+        });
+        
+    </script>
+</body>
+
+</html>

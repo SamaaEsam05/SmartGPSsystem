@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="Css/Dashporad.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <title>Dashboard</title>
+
+</head>
+
+<body>
+    <!-- Header Section -->
+    <!-- Header Section -->
+    <div class="header">
+        <a href="parent-dashboard.html"><img src="assets/logo.png" width="150px" alt="Be Safe"></a>
+        <input type="search" placeholder="Search..">
+        <div class="header-right">
+            <div class="dropdown">
+                <button class="dropbtn">
+                    <i class="fa fa-user" aria-hidden="true"></i> My Account
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="Setting.html"><i class="fa fa-cog" aria-hidden="true"></i> Setting</a>
+                    <a href="login.html"><i class="fa fa-sign-out" aria-hidden="true"></i> Log Out</a>
+                </div>
+            </div>
+            <a href="#contact"><i class="fa fa-info-circle" aria-hidden="true"></i> Contact Us</a>
+        </div>
+    </div>
+
+        <main class="main-content">
+            <div class="welcome">
+                <h1>Welcome to Your Dashboard!</h1>
+                <div class="clock" id="clock">
+                    <!-- Clock elements will be populated by JS -->
+                </div>            
+            </div>
+            <section class="container py-4">
+                <div class="row g-4">
+                    <!-- Card 1 -->
+                    <div class="col-md-4">
+                        <div class="card h-100" onclick="navigateTo('tracker.html')">
+                            <img src="Main/media/map.png" class="card-img-center" alt="Service 1">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">GPS Tracking</h5>
+                                <p class="card-text">Know your child's whereabouts.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="col-md-4">
+                        <div class="card h-100" onclick="navigateTo('attend.html')">
+                            <img src="Main/media/attend.png" class="card-img-top" alt="Service 2">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Attendance</h5>
+                                <p class="card-text">See automatic attendance for this week.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="col-md-4">
+                        <div class="card h-100" onclick="navigateTo('education.html')">
+                            <img src="Main/media/edu.png" class="card-img-top" alt="Service 3">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Online Education</h5>
+                                <p class="card-text">Discover recorded lessons for better revisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="col-md-4">
+                        <div class="card h-100" onclick="navigateTo('cafe.html')">
+                            <img src="Main/media/food.png" class="card-img-top" alt="Service 4">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Cafeteria Management</h5>
+                                <p class="card-text">Find out more about what your kid should eat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="col-md-4">
+                        <div class="card h-100" onclick="navigateTo('wallet.html')">
+                            <img src="Main/media/wallet.png" class="card-img-top" alt="Service 5">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Wallet</h5>
+                                <p class="card-text">Get details about digital money.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="col-md-4">
+                        <div class="card h-100" onclick="navigateTo('chat.html')">
+                            <img src="Main/media/teach.png" class="card-img-top" alt="Service 6">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Contact a Teacher</h5>
+                                <p class="card-text">Seek out a teacher's help now!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card 7 -->
+                    <div class="col-md-4">
+                        <div class="card h-100" style="cursor: no-drop;">
+                            <img src="Main/media/coming.png" class="card-img-top" alt="Service 7">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Coming soon!</h5>
+                                <p class="card-text">More features under development!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+   <script>
+   function navigateTo(url) {
+    window.location.href = url;
+  }</script>
+    <script>
+        // Function to format time as two digits
+        function formatTime(num) {
+            return num < 10 ? '0' + num : num;
+        }
+
+        // Function to update the clock
+        function updateClock() {
+            const clockElement = document.getElementById('clock');
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // 12 AM/PM should be 12, not 0
+            const timeString = `${formatTime(hours)}:${formatTime(minutes)}:${formatTime(seconds)} ${ampm}`;
+
+            // Populate the clock
+            clockElement.innerHTML = '';
+            const timeParts = timeString.split(' '); // Get time and AM/PM separately
+            const time = timeParts[0].split(':'); // Split the time into hours, minutes, and seconds
+            time.forEach((part, index) => {
+                const block = document.createElement('div');
+                block.classList.add('clock__block');
+                block.innerHTML = `<div class="clock__digit-group"><div class="clock__digits">${part}</div></div>`;
+                clockElement.appendChild(block);
+                if (index < 2) {
+                    const colon = document.createElement('div');
+                    colon.classList.add('clock__colon');
+                    colon.textContent = ':';
+                    clockElement.appendChild(colon);
+                }
+            });
+
+            // AM/PM block
+            const ampmBlock = document.createElement('div');
+            ampmBlock.classList.add('clock__block', 'clock__block--small');
+            ampmBlock.innerHTML = `<div class="clock__digit-group"><div class="clock__digits">${timeParts[1]}</div></div>`;
+            clockElement.appendChild(ampmBlock);
+        }
+
+        // Update the clock every second
+        setInterval(updateClock, 1000);
+        updateClock(); // Initial call to display the clock immediately
+
+
+    </script>
+</body>
+
+</html>

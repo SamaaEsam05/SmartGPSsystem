@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="Css/Dashporad.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+    <title>Dashboard</title>
+
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <a href="parent-dashboard.html"><img src="assets/logo.png" width="150px" alt="Be Safe"></a>
+        <input type="search" placeholder="Search..">
+        <div class="header-right">
+            <div class="dropdown">
+                <button class="dropbtn">
+                    <i class="fa fa-user" aria-hidden="true"></i> My Account
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="Setting.html"><i class="fa fa-cog" aria-hidden="true"></i> Setting</a>
+                    <a href="login.html"><i class="fa fa-sign-out" aria-hidden="true"></i> Log Out</a>
+                </div>
+            </div>
+            <a href="#contact"><i class="fa fa-info-circle" aria-hidden="true"></i> Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Sidebar and Main Content -->
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="tracker.html"><i class="fas fa-map-marker-alt"></i> GPS</a></li>
+                <li><a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a></li>
+                <li><a href="cafe.html"><i class="fas fa-utensils"></i> Cafeteria</a></li>
+                <li><a href="education.html"><i class="fas fa-book"></i> Education</a></li>
+                <li><a href="attend.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                <li><a href="chat.html"><i class="fas fa-comments"></i> Teacher Chat</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Attendance</h1>
+            <div class="search-section">
+                <input type="text" id="search-box" placeholder="Search by DD/MM/YY..." />
+                <button id="search-button"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <table id="attendance-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendance-body">
+                    <!-- Attendance records will be populated here dynamically -->
+                </tbody>
+            </table>
+        </main>
+    </div>
+
+    <script>
+        // Sample attendance data (this would typically come from an API)
+        const attendanceData = [
+            { date: "01/10/23", time: "09:00 AM", status: "Present" },
+            { date: "02/10/23", time: "09:00 AM", status: "Absent" },
+            { date: "03/10/23", time: "09:00 AM", status: "Present" },
+            { date: "04/10/23", time: "09:00 AM", status: "Absent" },
+            { date: "05/10/23", time: "09:00 AM", status: "Present" },
+        ];
+
+        // Function to populate attendance data into the table
+        function populateAttendance() {
+            const attendanceBody = document.getElementById("attendance-body");
+            attendanceBody.innerHTML = ""; // Clear existing entries
+
+            attendanceData.forEach(record => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${record.date}</td>
+                    <td>${record.time}</td>
+                    <td>${record.status}</td>
+                `;
+                attendanceBody.appendChild(row);
+            });
+        }
+
+        // Functionality for searching attendance records by date
+        document.getElementById("search-button").addEventListener("click", () => {
+            const searchQuery = document.getElementById("search-box").value;
+            const attendanceRows = document.querySelectorAll("#attendance-body tr");
+
+            attendanceRows.forEach(row => {
+                const date = row.querySelector("td").innerText;
+                if (date.includes(searchQuery)) {
+                    row.style.display = "table-row";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+
+        // Initialize attendance data
+        populateAttendance();
+    </script>
+</body>
+</html>

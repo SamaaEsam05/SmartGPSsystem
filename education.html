@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="Css/Dashporad.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+    <title>Dashboard</title>
+
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <a href="parent-dashboard.html"><img src="assets/logo.png" width="150px" alt="Be Safe"></a>
+        <input type="search" placeholder="Search..">
+        <div class="header-right">
+            <div class="dropdown">
+                <button class="dropbtn">
+                    <i class="fa fa-user" aria-hidden="true"></i> My Account
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="Setting.html"><i class="fa fa-cog" aria-hidden="true"></i> Setting</a>
+                    <a href="login.html"><i class="fa fa-sign-out" aria-hidden="true"></i> Log Out</a>
+                </div>
+            </div>
+            <a href="#contact"><i class="fa fa-info-circle" aria-hidden="true"></i> Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Sidebar and Main Content -->
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="tracker.html"><i class="fas fa-map-marker-alt"></i> GPS</a></li>
+                <li><a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a></li>
+                <li><a href="cafe.html"><i class="fas fa-utensils"></i> Cafeteria</a></li>
+                <li><a href="education.html"><i class="fas fa-book"></i> Education</a></li>
+                <li><a href="attend.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                <li><a href="chat.html"><i class="fas fa-comments"></i> Teacher Chat</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Video Gallery</h1>
+            <div class="filter-section">
+                <select id="grade-filter">
+                    <option value="">Select Grade</option>
+                    <option value="1">Grade 1</option>
+                    <option value="2">Grade 2</option>
+                    <option value="3">Grade 3</option>
+                </select>
+                <select id="subject-filter">
+                    <option value="">Select Subject</option>
+                    <option value="math">Math</option>
+                    <option value="science">Science</option>
+                    <option value="english">English</option>
+                </select>
+                <button id="filter-button">Filter</button>
+            </div>
+            <div class="video-gallery">
+                <!-- Example video items -->
+                <div class="video-item" data-grade="1" data-subject="math">
+                    <h3>Math Basics</h3>
+                    <p>Learn the basics of Math in this video.</p>
+                    <a href="https://www.example.com/full-video1" target="_blank">Watch Full Video</a>
+                </div>
+                <div class="video-item" data-grade="2" data-subject="science">
+                    <h3>Science Experiments</h3>
+                    <p>Fun science experiments you can do at home!</p>
+                    <a href="https://www.example.com/full-video2" target="_blank">Watch Full Video</a>
+                </div>
+                <div class="video-item" data-grade="3" data-subject="english">
+                    <h3>English Grammar</h3>
+                    <p>Improve your English grammar skills with this video.</p>
+                    <a href="https://www.example.com/full-video3" target="_blank">Watch Full Video</a>
+                </div>
+                <div class="video-item" data-grade="1" data-subject="science">
+                    <h3>Introduction to Science</h3>
+                    <p>An introduction to the world of Science for Grade 1.</p>
+                    <a href="https://www.example.com/full-video4" target="_blank">Watch Full Video</a>
+                </div>
+                <div class="video-item" data-grade="2" data-subject="math">
+                    <h3>Advanced Math Concepts</h3>
+                    <p>Learn advanced math concepts with fun examples.</p>
+                    <a href="https://www.example.com/full-video5" target="_blank">Watch Full Video</a>
+                </div>
+                <!-- Add more video items as needed -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Filter functionality
+        document.getElementById("filter-button").addEventListener("click", () => {
+            const selectedGrade = document.getElementById("grade-filter").value;
+            const selectedSubject = document.getElementById("subject-filter").value;
+            const videoItems = document.querySelectorAll(".video-item");
+
+            videoItems.forEach(item => {
+                const grade = item.getAttribute("data-grade");
+                const subject = item.getAttribute("data-subject");
+
+                // Show item if it matches the selected filters
+                if ((selectedGrade === "" || grade === selectedGrade) && 
+                    (selectedSubject === "" || subject === selectedSubject)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

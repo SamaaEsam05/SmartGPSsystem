@@ -1,0 +1,17 @@
+h3 {
+    color: rgb(219, 130, 124);
+    text-decoration: underline;
+    font-family: Arial, Helvetica, sans-serif;
+}
+div {
+    text-align: center;
+    line-height: 30px;
+  /*  column-count: 2;*/
+  border-width: 4px;
+  border-style: solid;
+  border-color: bisque;
+  border-bottom: 2px;
+  border-radius: 5px;
+text-shadow: 2px 2px lightblue;
+
+}

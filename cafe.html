@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="Css/Dashporad.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+    <title>Dashboard</title>
+
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <a href="parent-dashboard.html"><img src="assets/logo.png" width="150px" alt="Be Safe"></a>
+        <input type="search" placeholder="Search..">
+        <div class="header-right">
+            <div class="dropdown">
+                <button class="dropbtn">
+                    <i class="fa fa-user" aria-hidden="true"></i> My Account
+                    <i class="fa fa-caret-down"></i>
+                </button>
+                <div class="dropdown-content">
+                    <a href="Setting.html"><i class="fa fa-cog" aria-hidden="true"></i> Setting</a>
+                    <a href="login.html"><i class="fa fa-sign-out" aria-hidden="true"></i> Log Out</a>
+                </div>
+            </div>
+            <a href="#contact"><i class="fa fa-info-circle" aria-hidden="true"></i> Contact Us</a>
+        </div>
+    </div>
+
+    <!-- Sidebar and Main Content -->
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="tracker.html"><i class="fas fa-map-marker-alt"></i> GPS</a></li>
+                <li><a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a></li>
+                <li><a href="cafe.html"><i class="fas fa-utensils"></i> Cafeteria</a></li>
+                <li><a href="education.html"><i class="fas fa-book"></i> Education</a></li>
+                <li><a href="attend.html"><i class="fas fa-check-circle"></i> Attendance</a></li>
+                <li><a href="chat.html"><i class="fas fa-comments"></i> Teacher Chat</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Cafeteria Food Management</h1>
+            <div class="search-section">
+                <input type="text" id="search-box" placeholder="Search for food..." />
+                <button id="search-button"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div class="food-list">
+                <h3>Available Food Options</h3>
+                <ul id="food-options">
+                    <!-- Example food items -->
+                    <li>
+                        <input type="checkbox" id="food1" checked />
+                        <label for="food1">Pizza</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="food2" checked />
+                        <label for="food2">Burger</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="food3" />
+                        <label for="food3">Salad</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="food4" />
+                        <label for="food4">Soda</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="food5" checked />
+                        <label for="food5">Pasta</label>
+                    </li>
+                    <li>
+                        <input type="checkbox" id="food6" />
+                        <label for="food6">Ice Cream</label>
+                    </li>
+                </ul>
+            </div>
+            <button id="save-button">Save Changes</button>
+        </main>
+    </div>
+
+    <script>
+        // Functionality for searching food options
+        document.getElementById("search-button").addEventListener("click", () => {
+            const searchQuery = document.getElementById("search-box").value.toLowerCase();
+            const foodItems = document.querySelectorAll("#food-options li");
+
+            foodItems.forEach(item => {
+                const label = item.querySelector("label").innerText.toLowerCase();
+                if (label.includes(searchQuery)) {
+                    item.style.display = "flex";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        });
+
+        // Save changes button functionality
+        document.getElementById("save-button").addEventListener("click", () => {
+            const foodItems = document.querySelectorAll("#food-options li");
+            let allowedFoods = [];
+            foodItems.forEach(item => {
+                const checkbox = item.querySelector("input[type='checkbox']");
+                if (checkbox.checked) {
+                    allowedFoods.push(item.querySelector("label").innerText);
+                }
+            });
+            alert("Allowed foods saved: " + allowedFoods.join(", "));
+        });
+    </script>
+</body>
+</html>
